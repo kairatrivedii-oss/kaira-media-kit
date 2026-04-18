@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>@kairatrivedii — Brand Collaboration Kit</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --rose: #D4607A;
+    --cream: #FBF5EC;
+    --deep: #1A0F0A;
+    --warm-brown: #3D1F10;
+    --muted: #8B7355;
+    --card-bg: #FEFAF4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--deep);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--deep);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 60px 24px;
+  }
+
+  .hero-mandala {
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.15);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: rotateSlow 40s linear infinite;
+  }
+  .hero-mandala::before {
+    content: '';
+    position: absolute;
+    inset: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.1);
+  }
+  .hero-mandala::after {
+    content: '';
+    position: absolute;
+    inset: 80px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.08);
+  }
+
+  @keyframes rotateSlow { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+  .hero-dots {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle, rgba(201,168,76,0.08) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,96,122,0.12) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    animation: fadeUp 1s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+
+  .hero-handle {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 10vw, 96px);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .hero-handle span {
+    color: var(--gold);
+  }
+
+  .hero-tagline {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(16px, 3vw, 22px);
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 48px;
+    letter-spacing: 0.5px;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+
+  .hero-stat {
+    text-align: center;
+  }
+
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+  }
+
+  .hero-stat-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-top: 6px;
+    display: block;
+  }
+
+  .hero-divider {
+    width: 1px;
+    height: 40px;
+    background: rgba(201,168,76,0.3);
+    align-self: center;
+  }
+
+  /* SECTION STYLES */
+  .section {
+    padding: 100px 24px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 6vw, 52px);
+    font-weight: 700;
+    color: var(--warm-brown);
+    line-height: 1.15;
+    margin-bottom: 48px;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  /* WHO I AM */
+  .who-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  .who-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 16px;
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .who-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--rose));
+  }
+
+  .who-card-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .who-card-title {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  .who-card-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--warm-brown);
+  }
+
+  .audience-bar {
+    background: var(--card-bg);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 16px;
+    padding: 32px;
+  }
+
+  .audience-bar h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--warm-brown);
+    margin-bottom: 20px;
+  }
+
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+
+  .bar-label {
+    font-size: 13px;
+    color: var(--muted);
+    width: 160px;
+    flex-shrink: 0;
+    font-weight: 500;
+  }
+
+  .bar-track {
+    flex: 1;
+    height: 8px;
+    background: rgba(201,168,76,0.15);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--gold), var(--rose));
+    animation: barGrow 1.5s cubic-bezier(0.4,0,0.2,1) both;
+    animation-delay: 0.2s;
+  }
+
+  @keyframes barGrow {
+    from { width: 0 !important; }
+  }
+
+  .bar-pct {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--warm-brown);
+    width: 40px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  /* PACKAGES */
+  .packages-section {
+    background: var(--deep);
+    padding: 100px 24px;
+  }
+
+  .packages-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .packages-section .section-title {
+    color: #fff;
+  }
+
+  .packages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+
+  .pkg {
+    border-radius: 20px;
+    padding: 36px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+
+  .pkg:hover {
+    transform: translateY(-4px);
+  }
+
+  .pkg-standard {
+    background: #241510;
+    border: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .pkg-featured {
+    background: linear-gradient(145deg, #3D1F10, #241510);
+    border: 1px solid var(--gold);
+  }
+
+  .pkg-featured::before {
+    content: '✦ Most Popular';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    background: linear-gradient(90deg, var(--gold), var(--rose));
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .pkg-premium {
+    background: linear-gradient(145deg, #1A0F0A, #2A1208);
+    border: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .pkg-badge {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 16px;
+    margin-top: 8px;
+  }
+
+  .pkg-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  .pkg-desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+
+  .pkg-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .pkg-price-note {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 28px;
+    letter-spacing: 1px;
+  }
+
+  .pkg-divider {
+    height: 1px;
+    background: rgba(201,168,76,0.15);
+    margin-bottom: 24px;
+  }
+
+  .pkg-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .pkg-features li {
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    line-height: 1.5;
+  }
+
+  .pkg-features li::before {
+    content: '✦';
+    color: var(--gold);
+    flex-shrink: 0;
+    font-size: 10px;
+    margin-top: 2px;
+  }
+
+  .pkg-tag {
+    margin-top: 28px;
+    display: inline-block;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 99px;
+    padding: 6px 16px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  /* ADD-ONS */
+  .addons-section {
+    padding: 80px 24px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .addons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  .addon {
+    background: var(--card-bg);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 14px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .addon-icon { font-size: 22px; }
+
+  .addon-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--warm-brown);
+  }
+
+  .addon-detail {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .addon-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--rose);
+    margin-top: 4px;
+  }
+
+  /* WHY ME */
+  .whyme-section {
+    background: linear-gradient(135deg, #3D1F10 0%, #1A0F0A 100%);
+    padding: 80px 24px;
+  }
+
+  .whyme-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .whyme-section .section-title { color: #fff; }
+
+  .reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+  }
+
+  .reason {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 16px;
+    padding: 28px 24px;
+    text-align: center;
+  }
+
+  .reason-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--gold), var(--rose));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .reason-text {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.6;
+  }
+
+  /* CTA */
+  .cta-section {
+    padding: 100px 24px;
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .cta-section .section-title {
+    color: var(--warm-brown);
+  }
+
+  .cta-body {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 40px;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold), var(--rose));
+    color: #fff;
+    border: none;
+    border-radius: 99px;
+    padding: 16px 36px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .btn-primary:hover {
+    opacity: 0.9;
+    transform: scale(1.02);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--warm-brown);
+    border: 1.5px solid var(--gold);
+    border-radius: 99px;
+    padding: 16px 36px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s;
+  }
+
+  .btn-secondary:hover {
+    background: rgba(201,168,76,0.1);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--deep);
+    padding: 32px 24px;
+    text-align: center;
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 1px;
+  }
+
+  footer span { color: var(--gold); }
+
+  .ornament {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0 auto 48px;
+    max-width: 400px;
+  }
+
+  .ornament-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .ornament-symbol {
+    color: var(--gold);
+    font-size: 18px;
+  }
+
+  .note-box {
+    background: rgba(212,96,122,0.07);
+    border: 1px solid rgba(212,96,122,0.25);
+    border-radius: 12px;
+    padding: 20px 24px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-top: 40px;
+    text-align: left;
+  }
+
+  .note-box strong { color: var(--rose); }
+
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-dots"></div>
+  <div class="hero-mandala"></div>
+  <div class="hero-glow"></div>
+
+  <div class="hero-content">
+    <p class="hero-label">Brand Collaboration Kit — April 2026</p>
+    <h1 class="hero-handle"><span>@</span>kairatrivedii</h1>
+    <p class="hero-tagline">Gujarati girl. Canadian life. Real laughs with my husband.</p>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-num">18M</span>
+        <span class="hero-stat-label">Monthly Views</span>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">8.8M</span>
+        <span class="hero-stat-label">Unique Viewers</span>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">32K</span>
+        <span class="hero-stat-label">Followers</span>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">6.2M</span>
+        <span class="hero-stat-label">Top Reel Views</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO I AM -->
+<section class="section">
+  <p class="section-label">About Me</p>
+  <h2 class="section-title">Indian lifestyle creator<br><em>with real reach</em></h2>
+
+  <div class="who-grid">
+    <div class="who-card">
+      <span class="who-card-icon">🇮🇳🍁</span>
+      <p class="who-card-title">Niche</p>
+      <p class="who-card-value">Gujarati · Couple · Canada Life</p>
+    </div>
+    <div class="who-card">
+      <span class="who-card-icon">📍</span>
+      <p class="who-card-title">Based In</p>
+      <p class="who-card-value">Canada</p>
+    </div>
+    <div class="who-card">
+      <span class="who-card-icon">📈</span>
+      <p class="who-card-title">Growth (30 days)</p>
+      <p class="who-card-value">+297% Viewers</p>
+    </div>
+    <div class="who-card">
+      <span class="who-card-icon">🎬</span>
+      <p class="who-card-title">Content Type</p>
+      <p class="who-card-value">Reels · Comedy · Vlogs</p>
+    </div>
+  </div>
+
+  <div class="audience-bar">
+    <h3>Who Watches Me</h3>
+    <div class="bar-row">
+      <span class="bar-label">South Asian Diaspora</span>
+      <div class="bar-track"><div class="bar-fill" style="width:78%"></div></div>
+      <span class="bar-pct">~78%</span>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">Canada / North America</span>
+      <div class="bar-track"><div class="bar-fill" style="width:65%"></div></div>
+      <span class="bar-pct">~65%</span>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">Women 18–34</span>
+      <div class="bar-track"><div class="bar-fill" style="width:70%"></div></div>
+      <span class="bar-pct">~70%</span>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">Non-follower reach</span>
+      <div class="bar-track"><div class="bar-fill" style="width:99%"></div></div>
+      <span class="bar-pct">99%</span>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="packages-section">
+  <div class="packages-inner">
+    <p class="section-label" style="color:var(--gold)">Sponsorship Packages</p>
+    <h2 class="section-title">Choose your<br><em>collaboration</em></h2>
+
+    <div class="packages-grid">
+
+      <!-- STARTER -->
+      <div class="pkg pkg-standard">
+        <span class="pkg-badge">✦ Starter</span>
+        <h3 class="pkg-name">Story Mention</h3>
+        <p class="pkg-desc">Perfect for product launches, giveaways, or quick brand awareness with a highly engaged story audience.</p>
+        <div class="pkg-price">$100</div>
+        <p class="pkg-price-note">CAD / per campaign</p>
+        <div class="pkg-divider"></div>
+        <ul class="pkg-features">
+          <li>3 Story frames with product/brand feature</li>
+          <li>Swipe-up / link sticker included</li>
+          <li>1 poll or interactive element</li>
+          <li>Posted in prime time (7–9 PM EST)</li>
+          <li>Performance screenshot shared within 48h</li>
+        </ul>
+        <span class="pkg-tag">Best for: gifted reviews & flash sales</span>
+      </div>
+
+      <!-- BASIC REEL -->
+      <div class="pkg pkg-standard">
+        <span class="pkg-badge">✦ Essential</span>
+        <h3 class="pkg-name">Single Reel</h3>
+        <p class="pkg-desc">A brand-integrated Reel woven naturally into my everyday content — great for first-time brand partnerships.</p>
+        <div class="pkg-price">$550</div>
+        <p class="pkg-price-note">CAD / per Reel</p>
+        <div class="pkg-divider"></div>
+        <ul class="pkg-features">
+          <li>1 Reel with organic brand mention/feature</li>
+          <li>Brand approval before posting</li>
+          <li>Posted at peak time (7–9 PM EST)</li>
+          <li>1 Story frame cross-promotion</li>
+          <li>Performance screenshot after 48h</li>
+        </ul>
+        <span class="pkg-tag">Best for: first collabs & product seeding</span>
+      </div>
+
+      <!-- STANDARD REEL -->
+      <div class="pkg pkg-featured">
+        <span class="pkg-badge" style="margin-top:32px">✦ Signature</span>
+        <h3 class="pkg-name">Dedicated Reel</h3>
+        <p class="pkg-desc">A fully scripted, organic-feeling Reel built around your brand — reaching millions of non-follower viewers.</p>
+        <div class="pkg-price">$1,500</div>
+        <p class="pkg-price-note">CAD / per Reel</p>
+        <div class="pkg-divider"></div>
+        <ul class="pkg-features">
+          <li>1 dedicated Reel (30–60 sec) — your brand is the focus</li>
+          <li>Script review & brand approval before posting</li>
+          <li>Authentic integration — Gujarati/couple storytelling style</li>
+          <li>Niche hashtag strategy included</li>
+          <li>Story cross-promotion (3 frames)</li>
+          <li>Full analytics report after 7 days</li>
+        </ul>
+        <span class="pkg-tag">Avg. reach: 500K–2M+ views per Reel</span>
+      </div>
+
+      <!-- PREMIUM BUNDLE -->
+      <div class="pkg pkg-premium">
+        <span class="pkg-badge">✦ Premium</span>
+        <h3 class="pkg-name">Full Campaign</h3>
+        <p class="pkg-desc">Maximum brand immersion — multi-touchpoint campaign with Reels, Stories, and carousel content over 30 days.</p>
+        <div class="pkg-price">$3,800</div>
+        <p class="pkg-price-note">CAD / per month</p>
+        <div class="pkg-divider"></div>
+        <ul class="pkg-features">
+          <li>2 dedicated Reels (authentic storytelling style)</li>
+          <li>10 Story frames across the month</li>
+          <li>1 carousel/save-worthy post</li>
+          <li>Brand bio mention for 30 days</li>
+          <li>2 rounds of revision per deliverable</li>
+          <li>End-of-campaign analytics deck</li>
+          <li>Exclusivity window — no competitor brands</li>
+        </ul>
+        <span class="pkg-tag">Best ROI for ongoing brand awareness</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ADD-ONS -->
+<section class="addons-section">
+  <p class="section-label">Extras</p>
+  <h2 class="section-title">Add-On <em>Options</em></h2>
+
+  <div class="addons-grid">
+    <div class="addon">
+      <span class="addon-icon">📌</span>
+      <p class="addon-name">Pinned Reel</p>
+      <p class="addon-detail">Your branded Reel pinned to top of my profile grid for 14 days — prime real estate for new visitors.</p>
+      <p class="addon-price">+$275 CAD</p>
+    </div>
+    <div class="addon">
+      <span class="addon-icon">🤝</span>
+      <p class="addon-name">Collab Post</p>
+      <p class="addon-detail">Reel posted as a Collab — appears on both profiles, doubling organic reach.</p>
+      <p class="addon-price">+$400 CAD</p>
+    </div>
+    <div class="addon">
+      <span class="addon-icon">🔗</span>
+      <p class="addon-name">Affiliate Link</p>
+      <p class="addon-detail">Custom link/code added to bio + story for 30 days. Commission structure welcome.</p>
+      <p class="addon-price">+$200 CAD</p>
+    </div>
+    <div class="addon">
+      <span class="addon-icon">🔁</span>
+      <p class="addon-name">Usage Rights</p>
+      <p class="addon-detail">Full rights to repurpose my content in your brand's own ads or social channels for 6 months.</p>
+      <p class="addon-price">+$550 CAD</p>
+    </div>
+  </div>
+
+  <div class="note-box">
+    <strong>Note on Gifted Collabs:</strong> I accept gifted collaborations for Indian food, South Asian fashion, and wedding/lifestyle brands — in exchange for an honest Story feature only. Gifted collabs do not include Reels unless accompanied by a minimum $650 CAD fee. All sponsored content is disclosed per FTC/CRTC guidelines.
+  </div>
+</section>
+
+<!-- WHY ME -->
+<section class="whyme-section">
+  <div class="whyme-inner">
+    <p class="section-label" style="color:var(--gold)">Why Partner With Me</p>
+    <h2 class="section-title">Numbers that <em>actually matter</em></h2>
+
+    <div class="reasons-grid">
+      <div class="reason">
+        <span class="reason-num">18M</span>
+        <p class="reason-text">Monthly views — not follower count. Your brand reaches millions, not thousands.</p>
+      </div>
+      <div class="reason">
+        <span class="reason-num">99%</span>
+        <p class="reason-text">Of views come from non-followers — meaning <em>new eyes</em> on your brand every single post.</p>
+      </div>
+      <div class="reason">
+        <span class="reason-num">8.8M</span>
+        <p class="reason-text">Unique viewers in 30 days — a highly targeted South Asian diaspora audience in North America.</p>
+      </div>
+      <div class="reason">
+        <span class="reason-num">$24</span>
+        <p class="reason-text">Revenue per 1K followers — already proving strong commercial performance at this stage.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REELS SHOWCASE -->
+<section style="padding: 100px 24px; background: var(--cream);">
+  <div style="max-width: 900px; margin: 0 auto;">
+    <p class="section-label">Content Showcase</p>
+    <h2 class="section-title">My Latest <em>Reels</em></h2>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
+
+      <div style="border-radius:16px; overflow:hidden; background:var(--card-bg); border:1px solid rgba(201,168,76,0.2);">
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DXITrV6Dni9/" data-instgrm-version="14" style="background:#FFF; border:0; margin:0; max-width:100%; width:100%;"></blockquote>
+      </div>
+
+      <div style="border-radius:16px; overflow:hidden; background:var(--card-bg); border:1px solid rgba(201,168,76,0.2);">
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DUrNJmej_0m/" data-instgrm-version="14" style="background:#FFF; border:0; margin:0; max-width:100%; width:100%;"></blockquote>
+      </div>
+
+      <div style="border-radius:16px; overflow:hidden; background:var(--card-bg); border:1px solid rgba(201,168,76,0.2);">
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DUTI0IQgOmV/" data-instgrm-version="14" style="background:#FFF; border:0; margin:0; max-width:100%; width:100%;"></blockquote>
+      </div>
+
+      <div style="border-radius:16px; overflow:hidden; background:var(--card-bg); border:1px solid rgba(201,168,76,0.2);">
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DTWqY8xAOyR/" data-instgrm-version="14" style="background:#FFF; border:0; margin:0; max-width:100%; width:100%;"></blockquote>
+      </div>
+
+      <div style="border-radius:16px; overflow:hidden; background:var(--card-bg); border:1px solid rgba(201,168,76,0.2);">
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DS7ogYTgE_Q/" data-instgrm-version="14" style="background:#FFF; border:0; margin:0; max-width:100%; width:100%;"></blockquote>
+      </div>
+
+      <div style="border-radius:16px; overflow:hidden; background:var(--card-bg); border:1px solid rgba(201,168,76,0.2);">
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DWKQEfSDndc/" data-instgrm-version="14" style="background:#FFF; border:0; margin:0; max-width:100%; width:100%;"></blockquote>
+      </div>
+
+      <div style="border-radius:16px; overflow:hidden; background:var(--card-bg); border:1px solid rgba(201,168,76,0.2);">
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DWpT9zAjm1H/" data-instgrm-version="14" style="background:#FFF; border:0; margin:0; max-width:100%; width:100%;"></blockquote>
+      </div>
+
+    </div>
+  </div>
+</section>
+<script async src="//www.instagram.com/embed.js"></script>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="ornament">
+    <div class="ornament-line"></div>
+    <span class="ornament-symbol">✦</span>
+    <div class="ornament-line"></div>
+  </div>
+  <p class="section-label">Let's Work Together</p>
+  <h2 class="section-title">Ready to reach<br><em>millions of desi eyes?</em></h2>
+  <p class="cta-body">
+    Whether you're a South Asian food brand, ethnic fashion label, or a Canadian lifestyle brand looking to tap into a highly engaged diaspora community — I'd love to create something authentic together.
+  </p>
+  <div class="cta-buttons">
+    <a href="mailto:kairatrivedii@gmail.com" class="btn-primary">📩 kairatrivedii@gmail.com</a>
+    <a href="https://instagram.com/kairatrivedii" class="btn-secondary">Instagram DM</a>
+  </div>
+</section>
+
+<footer>
+  <p>✦ <span>@kairatrivedii</span> · Brand Collaboration Kit · April 2026 ✦</p>
+  <p style="margin-top:8px">All prices in CAD · Packages subject to availability · Response within 48 hours</p>
+</footer>
+
+</body>
+</html>
